@@ -2,69 +2,36 @@ package p1
 
 import (
 	"fmt"
-	"strconv"
-
-	"github.com/BarbalberoKills/AdventOfCode/2025/utils"
 )
 
-var commons map[int]int
+type Box struct {
+	key    string
+	amount int
+}
 
 func Solve(input string) int {
-	scanner, document, err := utils.ReadFileLighter(input)
-	if err != nil {
-		fmt.Println("error opening file: ", err)
-	}
-	defer document.Close()
-
+	testSlice := []string{"2", "3", "5", "7", "11", "13", "5", "33", "2", "5", "7", "5", "2", "5"}
+	m := Classifier(testSlice)
+	Ordered(m)
 	var password int
-	for scanner.Scan() {
-		line := scanner.Text()
-		count(line)
-		fmt.Println(len(commons))
-		// I simply check if the new position is 0, if it is I count it as valid click
-		// if checkDial(0, position) {
-		// 	password += 1
-		// }
-	}
-
-	if err := scanner.Err(); err != nil {
-		fmt.Printf("\nError reading file: %s", err)
-	}
 	return password
 }
 
-// for each move I read the direction and I it is positive I add it, if it's negative I subtract it
-// if after the subtraction the new value is < 0 means I need to subtract 100 to come back into positive values
-func count(move string) {
-	commons[1] = stringToInt(move)
-	println(commons)
-
-	// dir := move[:1]
-	// steps, _ := strconv.Atoi(move[1:])
-	// if dir == "R" {
-	// 	position = (position + steps) % 100
-	// } else {
-	// 	position = (position - steps) % 100
-	// }
-	// if position < 0 {
-	// 	position = 100 + position
-	// }
-	// return position
+func Classifier(list []string) []Box {
+	// commons map[string]int
+	commons := []Box{}
+	for k, v := range  {
+		// fmt.Println("ELEMENT " + list[i])
+		commons = append(commons, Box{})
+		commons[list[i]] += 1
+	}
+	return commons
 }
 
-// func checkDial(reference, position int) bool {
-// 	if position == reference {
-// 		return true
-// 	}
-// 	return false
-// }
-
-func stringToInt(s string) int {
-	// string to int
-	i, err := strconv.Atoi(s)
-	if err != nil {
-		// ... handle error
-		panic(err)
+func Ordered(m map[string]int) map[string]int {
+	for k, v := range m {
+		fmt.Printf("key id %s, value is %v \n", k, v)
 	}
-	return i
+
+	return map[string]int{}
 }
